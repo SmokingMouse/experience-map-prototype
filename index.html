@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Capability Project Map</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Interview Experience Map</p>
+          <h1>能力和项目的双向解释器</h1>
+        </div>
+        <div class="top-actions" aria-label="view controls">
+          <button class="mode-button is-active" data-view="map">关系图</button>
+          <button class="mode-button" data-view="timeline">时间线</button>
+          <button class="mode-button" data-view="brief">面试包</button>
+        </div>
+      </header>
+
+      <section class="workspace" data-view-panel="map">
+        <aside class="rail capability-rail" aria-label="capabilities">
+          <div class="section-heading">
+            <span>能力</span>
+            <strong id="capability-count">0</strong>
+          </div>
+          <div id="capability-list" class="stack"></div>
+        </aside>
+
+        <section class="map-panel" aria-label="capability project map">
+          <div class="map-toolbar">
+            <div>
+              <p class="panel-kicker">Selected lens</p>
+              <h2 id="active-title">Loading</h2>
+            </div>
+            <button id="reset-selection" class="ghost-button">重置</button>
+          </div>
+          <div class="graph-wrap">
+            <svg id="relation-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div id="graph-nodes" class="graph-nodes"></div>
+          </div>
+          <div class="signal-strip" id="signal-strip"></div>
+        </section>
+
+        <aside class="rail project-rail" aria-label="projects">
+          <div class="section-heading">
+            <span>项目</span>
+            <strong id="project-count">0</strong>
+          </div>
+          <div id="project-list" class="stack"></div>
+        </aside>
+
+        <aside class="detail-panel" aria-label="selected detail">
+          <div class="detail-header">
+            <p id="detail-type" class="eyebrow">Capability</p>
+            <h2 id="detail-title">Loading</h2>
+            <p id="detail-summary"></p>
+          </div>
+          <div class="detail-grid">
+            <div>
+              <p class="panel-kicker">面试证据</p>
+              <ul id="detail-evidence" class="evidence-list"></ul>
+            </div>
+            <div>
+              <p class="panel-kicker">关联对象</p>
+              <div id="detail-links" class="link-list"></div>
+            </div>
+          </div>
+          <div class="talk-track">
+            <p class="panel-kicker">30 秒讲法</p>
+            <p id="detail-talk"></p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="workspace timeline-view" data-view-panel="timeline" hidden>
+        <section class="wide-panel">
+          <div class="map-toolbar">
+            <div>
+              <p class="panel-kicker">Progression</p>
+              <h2>从问题类型看能力演化</h2>
+            </div>
+          </div>
+          <div id="timeline-list" class="timeline-list"></div>
+        </section>
+        <aside class="detail-panel compact-detail">
+          <p class="eyebrow">Narrative</p>
+          <h2>时间线视角</h2>
+          <p>用阶段性问题组织经历，让面试官看到能力是如何被真实复杂度训练出来的。</p>
+          <div id="timeline-focus" class="link-list"></div>
+        </aside>
+      </section>
+
+      <section class="workspace brief-view" data-view-panel="brief" hidden>
+        <section class="wide-panel">
+          <div class="map-toolbar">
+            <div>
+              <p class="panel-kicker">Interview Pack</p>
+              <h2>一页式面试材料壳</h2>
+            </div>
+          </div>
+          <div id="brief-grid" class="brief-grid"></div>
+        </section>
+        <aside class="detail-panel compact-detail">
+          <p class="eyebrow">Usage</p>
+          <h2>内容后续替换</h2>
+          <p>后面只需要把 mock 数据替换成朋友真实的能力、项目、证据和讲法，交互层可以保持不变。</p>
+        </aside>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
